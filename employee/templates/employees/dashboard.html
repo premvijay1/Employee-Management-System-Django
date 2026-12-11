@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>EMS Portal</h2>
+
+        <a href="{% url 'dashboard' %}" class="active">Dashboard</a>
+        <a href="{% url 'employee_list' %}">Employees</a>
+        <a href="{% url 'add_employee' %}">Add Employee</a>
+        <a href="{% url 'settings' %}">Settings</a>
+
+        <div style="margin-top: 30px;">
+            <a href="{% url 'logout' %}" 
+               style="color: #dc2626;">
+                Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <div class="header">
+            <h1>Dashboard</h1>
+            <p>Welcome, {{ request.user.username }}!</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Employees</h3>
+                <h2>{{ total }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Salary</h3>
+                <h2>₹{{ total_salary|floatformat:2 }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Average Salary</h3>
+                <h2>₹{{ average_salary|floatformat:2 }}</h2>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

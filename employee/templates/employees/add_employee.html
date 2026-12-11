@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>EMS Portal</h2>
+        <a href="/">Dashboard</a>
+        <a href="/add/" class="active">Add Employee</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="header">
+            <h1>Add Employee</h1>
+        </div>
+
+        <div class="form-card">
+
+            <h2>Employee Information</h2>
+            <p>Enter the employee details below.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="form-group">
+                        <label>{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}
+                            <p class="error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="submit-btn">
+                    Save Employee
+                </button>
+
+                <a href="/" class="cancel-btn">Cancel</a>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

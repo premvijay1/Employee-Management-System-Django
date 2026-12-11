@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | EMS Portal</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>EMS Portal</h2>
+
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'employee_list' %}">Employees</a>
+        <a href="{% url 'add_employee' %}">Add Employee</a>
+        <a href="{% url 'settings' %}" class="active">Settings</a>
+        <a href="{% url 'logout' %}" style="color:#dc2626;">Logout</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="header">
+            <h1>Settings</h1>
+            <p>Manage your account</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Admin Profile</h3>
+                <p>Username: {{ request.user.username }}</p>
+                <p>Email: {{ request.user.email|default:"Not added" }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Account Settings</h3>
+                <p>Manage your EMS account information.</p>
+            </div>
+
+            <div class="card">
+                <h3>Security</h3>
+                <p>Change your account password securely.</p>
+                <a href="{% url 'password_change' %}">Change Password</a>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
